@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="edit-container">
+        <h2>Edit Transaction</h2>
+
+        <form method="POST">
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{ transaction[1] }}" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="Shopping" {% if transaction[2] == 'Shopping' %}selected{% endif %}>Shopping</option>
+                <option value="Food" {% if transaction[2] == 'Food' %}selected{% endif %}>Food</option>
+                <option value="Travel" {% if transaction[2] == 'Travel' %}selected{% endif %}>Travel</option>
+                <option value="Bills" {% if transaction[2] == 'Bills' %}selected{% endif %}>Bills</option>
+                <option value="Other" {% if transaction[2] == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+
+            <label>Amount</label>
+            <input type="number" name="amount" value="{{ transaction[3] }}" step="0.01" min="0.01" required>
+
+            <label>Status</label>
+            <select name="is_fraud" required>
+                <option value="0" {% if transaction[4] == 0 %}selected{% endif %}>Legitimate</option>
+                <option value="1" {% if transaction[4] == 1 %}selected{% endif %}>Fraud</option>
+            </select>
+
+            <button type="submit">Update Transaction</button>
+
+        </form>
+
+        <a href="/">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

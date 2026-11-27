@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+
+# Database
+*.sqlite3
+
+# Downloads
+downloads/
+
+# System Files
+.DS_Store
+Thumbs.db
+# Database
+transactions.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+env/
+transactions.csv
