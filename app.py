@@ -75,6 +75,7 @@ def get_dashboard_data():
 
 
 
+
 @app.route("/")
 def home():
     page = request.args.get("page", 1, type=int)
@@ -117,6 +118,22 @@ def home():
         page=page,
         total_pages=total_pages
     )
+
+
+@app.route("/add-transaction", methods=["GET", "POST"])
+def add_transaction_page():
+
+    if request.method == "POST":
+        date = request.form["date"]
+        category = request.form["category"]
+        amount = float(request.form["amount"])
+        is_fraud = int(request.form["is_fraud"])
+
+        add_transaction(date, category, amount, is_fraud)
+
+        return redirect("/")
+
+    return render_template("add_transaction.html")
 
 @app.route("/delete-transaction/<int:transaction_id>", methods=["POST"])
 def delete_transaction_page(transaction_id):
