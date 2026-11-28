@@ -1,3 +1,4 @@
+
 # 🛡 FraudGuard - Fraud Detection Dashboard
 
 ## About Project
@@ -13,10 +14,13 @@ FraudGuard is a web-based dashboard designed to monitor and analyze financial tr
 - Dark and Light Theme
 - Notification System
 - Responsive Design
+- Add, Edit and Delete Transactions
+- SQLite Database Integration
 
 ## Technologies Used
 - Python
 - Flask
+- SQLite
 - HTML
 - CSS
 - JavaScript
@@ -31,11 +35,15 @@ FraudGuard is a web-based dashboard designed to monitor and analyze financial tr
 2. Open the project folder.
 3. Install dependencies:
 
+   ```bash
    pip install -r requirements.txt
+   ```
 
 4. Run the application:
 
+   ```bash
    python app.py
+   ```
 
 5. Open in browser:
 
